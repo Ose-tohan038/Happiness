@@ -1,0 +1,27 @@
+body {
+  text-align: center;
+  font-family: Arial;
+  background: pink;
+}
+
+.envelope {
+  margin-top: 200px;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.letter {
+  margin: 50px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.gallery img {
+  width: 200px;
+  margin: 10px;
+}
+
+video {
+  width: 300px;
+}

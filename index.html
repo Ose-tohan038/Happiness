@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Happy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose-1: #fff4fb;
+      --rose-2: #ffd9ea;
+      --rose-3: #ffbfd9;
+      --rose-4: #f08fb3;
+      --rose-5: #c45380;
+      --gold: #ffe7b8;
+      --ink: #6e3550;
+      --white: #fffdfb;
+      --shadow: 0 30px 80px rgba(133, 63, 92, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--ink);
+      font-family: "Cormorant Garamond", serif;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.92), transparent 22%),
+        radial-gradient(circle at 80% 14%, rgba(255, 239, 195, 0.75), transparent 18%),
+        radial-gradient(circle at 70% 78%, rgba(255, 196, 222, 0.38), transparent 24%),
+        linear-gradient(140deg, #fff7fb 0%, #ffe6f2 38%, #ffd9ec 100%);
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(10px);
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    body::before {
+      width: 24rem;
+      height: 24rem;
+      top: -8rem;
+      left: -6rem;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    body::after {
+      width: 20rem;
+      height: 20rem;
+      right: -5rem;
+      bottom: -6rem;
+      background: rgba(255, 223, 186, 0.65);
+    }
+
+    .sparkles span,
+    .hearts span {
+      position: fixed;
+      pointer-events: none;
+      animation: drift 10s linear infinite;
+      opacity: 0.55;
+    }
+
+    .sparkles span {
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.8);
+    }
+
+    .hearts span {
+      width: 0.9rem;
+      height: 0.9rem;
+      background: rgba(238, 125, 160, 0.45);
+      transform: rotate(45deg);
+    }
+
+    .hearts span::before,
+    .hearts span::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .hearts span::before {
+      left: -50%;
+    }
+
+    .hearts span::after {
+      top: -50%;
+    }
+
+    .sparkles span:nth-child(1), .hearts span:nth-child(1) { top: 12%; left: 14%; animation-delay: -1s; }
+    .sparkles span:nth-child(2), .hearts span:nth-child(2) { top: 22%; right: 18%; animation-delay: -4s; }
+    .sparkles span:nth-child(3), .hearts span:nth-child(3) { bottom: 18%; left: 22%; animation-delay: -2s; }
+    .sparkles span:nth-child(4), .hearts span:nth-child(4) { bottom: 26%; right: 16%; animation-delay: -7s; }
+
+    .scene {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 860px);
+      display: grid;
+      gap: 1.7rem;
+      justify-items: center;
+      padding: 2rem 1rem 3rem;
+      text-align: center;
+    }
+
+    .intro {
+      max-width: 40rem;
+      animation: fadeUp 900ms ease both;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.26em;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #9d6980;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(3.5rem, 8vw, 5.6rem);
+      font-weight: 400;
+      color: #b54c77;
+      line-height: 0.94;
+    }
+
+    .intro p {
+      margin: 0.8rem auto 0;
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
+      line-height: 1.45;
+      color: #86586d;
+    }
+
+    .envelope-link {
+      text-decoration: none;
+      color: inherit;
+      animation: floatIn 1200ms cubic-bezier(.2, .8, .2, 1) both 150ms;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: min(92vw, 470px);
+      filter: drop-shadow(var(--shadow));
+      transition: transform 260ms ease, filter 260ms ease;
+    }
+
+    .envelope-link:hover .envelope-wrap,
+    .envelope-link:focus-visible .envelope-wrap {
+      transform: translateY(-8px) scale(1.02);
+      filter: drop-shadow(0 36px 90px rgba(133, 63, 92, 0.28));
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 8 / 5.2;
+    }
+
+    .envelope-back,
+    .envelope-front,
+    .envelope-left,
+    .envelope-right,
+    .flap,
+    .letter-peek {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.4rem;
+    }
+
+    .envelope-back {
+      background: linear-gradient(180deg, #ffc5d9, #f5a2be);
+    }
+
+    .letter-peek {
+      inset: auto 1.3rem 1.25rem;
+      height: 52%;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,247,241,0.98)),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 1.25rem,
+          rgba(197, 139, 160, 0.12) 1.25rem,
+          rgba(197, 139, 160, 0.12) 1.31rem
+        );
+      border: 1px solid rgba(224, 194, 182, 0.75);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+      z-index: 1;
+    }
+
+    .letter-peek::before {
+      content: "For Happy";
+      position: absolute;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: #c15f86;
+    }
+
+    .flap {
+      height: 58%;
+      background: linear-gradient(180deg, #ffd5e3, #f39ab8);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      z-index: 6;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.52);
+    }
+
+    .envelope-left,
+    .envelope-right {
+      top: auto;
+      height: 73%;
+      z-index: 4;
+    }
+
+    .envelope-left {
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      background: linear-gradient(135deg, #ffc1d3, #f083a8);
+    }
+
+    .envelope-right {
+      clip-path: polygon(100% 0, 100% 100%, 0 50%);
+      background: linear-gradient(225deg, #ffc7d7, #ea6d95);
+    }
+
+    .envelope-front {
+      top: auto;
+      height: 75%;
+      z-index: 5;
+      background: linear-gradient(180deg, #f58ead, #dc628b);
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      width: 4.7rem;
+      height: 4.7rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      z-index: 7;
+      color: #fff9fb;
+      font-family: "Great Vibes", cursive;
+      font-size: 2.05rem;
+      background: radial-gradient(circle at 32% 28%, #d56a90, var(--rose-5) 70%);
+      border: 3px solid rgba(255, 241, 246, 0.62);
+      box-shadow: 0 12px 24px rgba(125, 44, 77, 0.24);
+    }
+
+    .tap-note {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      color: #8b6173;
+    }
+
+    .envelope-link:focus-visible {
+      outline: none;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 14rem;
+      padding: 0.95rem 1.55rem;
+      border-radius: 999px;
+      margin-top: 0.25rem;
+      background: linear-gradient(135deg, #c7517f, #8f3155);
+      color: var(--white);
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      box-shadow: 0 16px 30px rgba(143, 49, 85, 0.24);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(12deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    @media (max-width: 640px) {
+      .scene {
+        padding: 1.4rem 0.9rem 2.3rem;
+      }
+
+      .seal {
+        width: 4rem;
+        height: 4rem;
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="hearts" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <main class="scene">
+    <section class="intro">
+      <span class="eyebrow">Special Delivery</span>
+      <h1>For Happy</h1>
+      <p>A little something for you. Tap the envelope.</p>
+    </section>
+
+    <a class="envelope-link" href="letter.html" aria-label="Open Happy's birthday letter">
+      <div class="envelope-wrap">
+        <div class="envelope">
+          <div class="envelope-back" aria-hidden="true"></div>
+          <div class="letter-peek" aria-hidden="true"></div>
+          <div class="flap" aria-hidden="true"></div>
+          <div class="envelope-left" aria-hidden="true"></div>
+          <div class="envelope-right" aria-hidden="true"></div>
+          <div class="envelope-front" aria-hidden="true"></div>
+          <div class="seal" aria-hidden="true">H</div>
+        </div>
+      </div>
+      <div class="tap-note">Tap the envelope</div>
+      <div class="cta">Open Note</div>
+    </a>
+  </main>
+</body>
+</html>
